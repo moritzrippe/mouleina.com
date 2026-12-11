@@ -5,14 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Mouleina</title>
     <link rel="icon" href="title.png">
-    <meta name="theme-color" content="#e3e4e9">
+    <meta name="theme-color" content="#a7e4f2">
     <meta name="description" content="✮ mouleina ✮">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <style>
+
         @font-face {
             font-family: 'Local';
             src: url('font.otf');
         }
+
+        #vanta-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+}
 
         body {
             margin: 0;
@@ -23,7 +33,7 @@
             justify-content: center;
             height: 100vh;
             background-size: cover;
-            background-color: #e3e4e9;
+            background-color: #a7e4f2;
             overflow: hidden;
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -62,7 +72,8 @@
         }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body oncontextmenu="return false;"> 
+    <div id="vanta-bg"></div>
     <div class="logo-container">
         <img src="logo.png" alt="Logo" class="logo" draggable="false" ondragstart="return false;">
         <div class="overlay"></div>
@@ -109,6 +120,40 @@
                 textElement.textContent = originalText;
             }, 2222);
         });
+
     </script>
+ <!-- Three.js -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+    <!-- Vanta Clouds -->
+
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.clouds.min.js"></script>
+
+    <!-- Animation -->
+
+    <script>
+
+        VANTA.CLOUDS({
+
+            el: "#vanta-bg",
+            mouseControls: false,
+            touchControls: false,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            backgroundColor: 0xc6deff,
+            skyColor: 0xaddaf7,
+            cloudColor: 0xbcc6e3,
+            cloudShadowColor: 0x86bca,
+            sunColor: 0xffff00,
+            sunGlareColor: 0x55f,
+            sunlightColor: 0xffe100,
+            speed: 0.55
+
+        });
+
+    </script>
+
 </body>
 </html>
